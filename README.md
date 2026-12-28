@@ -76,3 +76,16 @@ godot --path reference -- --screenshot --out=<绝对路径目录>
 - 引擎：Godot Engine 4.8 stable（MIT）。
 
 详见 `SOURCES.md`。
+
+## 补充验证 · 四关连续输入
+
+在仓库根目录运行（Godot 4.8 stable）
+
+```bash
+godot --headless --path reference --import
+godot --headless --path reference --fixed-fps 60 res://tests/routes.tscn
+```
+
+四关分别按原始关卡数据创建场景，每关从项目出生点起步。脚本借用已有 Controls 通道，逐帧发送水平移动、跳跃、冲刺、交互输入，依据实际位置、速度和落地状态决定下一步。脚本不移动角色，不改地图，不直接调用通关或拾取函数。它检验各关的可通行性，菜单、关卡解锁存档与人工键盘手感不在这一项的测试范围内。
+
+每关必须实际触发完成信号对应的结束状态，收全规定数量的齿轮，且死亡次数为零。第二、四关还必须经历弹射和两次相位切换，第三关必须抓住滑索，第四关必须冲刺。任何一项不满足均返回非零退出码。测试详情、修复说明见 docs/routes.md。

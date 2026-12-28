@@ -202,6 +202,9 @@ func test_double_jump() -> void:
 	await _frames(1)
 	_expect(p.stat_jumps == 1, "ground jump fires")
 	await _frames(6)
+	if not _expect("air_jumps" in p, "player must expose remaining air jumps"):
+		_done()
+		return
 	_expect(p.air_jumps == 1, "one air jump available after ground jump")
 	Controls.jump_held = false
 	await _frames(2)
@@ -326,7 +329,9 @@ func test_phase_switch() -> void:
 	var lvl := await _make(rows)
 	await _frames(15)
 	var p := lvl.player
-	_expect(lvl._phase_platforms.size() == 3, "3 phase tiles built")
+	if not _expect(lvl._phase_platforms.size() == 3, "3 phase tiles built"):
+		_done()
+		return
 	_expect(lvl._phase_platforms[0]["shape"].disabled == false, "phase-0 platform is solid at phase 0")
 	# 站到开关旁
 	p.global_position = Vector2(10 * 24 + 12, 450)
@@ -396,7 +401,9 @@ func test_patrol_gear_and_respawn() -> void:
 	_put(rows, 20, 18, "p")
 	var lvl := await _make(rows)
 	await _frames(20)
-	_expect(lvl._patrols.size() == 1, "patrol gear spawned")
+	if not _expect(lvl._patrols.size() == 1, "patrol gear spawned"):
+		_done()
+		return
 	var gear: PatrolGear = lvl._patrols[0]
 	var gx0: float = gear.global_position.x
 	await _frames(60)

@@ -278,13 +278,6 @@ func _add_switch(pos: Vector2) -> void:
 func _add_exit(pos: Vector2) -> void:
 	_exit_rect = Rect2(pos.x + 2.0, pos.y - 6.0, TILE - 4.0, TILE + 6.0)
 	_exit_open = false
-	var body := StaticBody2D.new()
-	var shape := RectangleShape2D.new()
-	shape.size = Vector2(TILE, 8.0)
-	var col := CollisionShape2D.new()
-	col.shape = shape
-	col.position = Vector2(pos.x + TILE * 0.5, pos.y + TILE - 4.0)
-	body.add_child(col)
 	var area := Area2D.new()
 	var ashape := RectangleShape2D.new()
 	ashape.size = Vector2(TILE - 4.0, TILE + 8.0)
